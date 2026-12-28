@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jero Labs — Automação, IA Prática &amp; Sistemas Reais</title>
+  <meta name="description" content="Jeronimo Silva (@jerolabs) — Automação, IA Prática, Sistemas Web e Educador de Tecnologia no SENAC." />
+  <meta property="og:title" content="Jero Labs — Automação, IA Prática &amp; Sistemas Reais" />
+  <meta property="og:description" content="Ferramentas práticas, automações Linux e sistemas reais com IA aplicada. Sem papo de guru." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jeronimo-jrsilva.github.io/jerolabs/" />
+  <meta name="theme-color" content="#111215" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Ctext x='28' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23efece6'%3EJL%3C/text%3E%3Crect x='46' y='36' width='8' height='8' rx='2' fill='%23ff5c1a'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #111215;
+      --chassis: #15171c;
+      --panel: #1b1e24;
+      --panel-hover: #21252e;
+      --border: #2c313b;
+      --border-strong: #3c4352;
+      --text: #efece6;
+      --muted: #9296a0;
+      --accent: #ff5c1a;
+      --accent-soft: rgba(255, 92, 26, 0.14);
+      --led: #22c55e;
+      --mono: "JetBrains Mono", "Adwaita Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Fira Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(255, 92, 26, 0.09), transparent 42%),
+        linear-gradient(rgba(38, 42, 51, 0.34) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 42, 51, 0.34) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+    }
+
+    /* Top hardware bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--led);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero Card */
+    .hero {
+      position: relative;
+      background: var(--chassis);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 22px 22px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #121316;
+      border: 2px solid var(--border-strong);
+      box-shadow: inset 0 0 0 3px #191c22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-weight: 800;
+      font-size: 25px;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .monogram span.dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent);
+      margin-left: 2px;
+      margin-top: 10px;
+    }
+
+    .identity h1 {
+      margin: 0;
+      font-size: clamp(21px, 4.5vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .handle-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .handle-line span {
+      color: var(--muted);
+    }
+
+    .tagline {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: #d6d3cb;
+      line-height: 1.55;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .pillar {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pillar b {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .quick-links { grid-template-columns: 1fr; }
+    }
+
+    .qbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .qbtn:hover {
+      border-color: var(--accent);
+      background: var(--panel-hover);
+      transform: translateY(-1px);
+    }
+
+    .qbtn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .qbtn.primary:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 24px 0 10px;
+      padding: 0 2px;
+    }
+
+    .sec-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sec-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .sec-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Project Cards */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proj {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--chassis);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 17px;
+      transition: all 0.16s ease;
+    }
+
+    .proj:hover {
+      border-color: var(--accent);
+      background: var(--panel);
+      transform: translateY(-1px);
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .proj-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proj-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .proj-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .proj-desc {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .proj-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #b7bac4;
+    }
+
+    .proj-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* CTA Work / Teaching box */
+    .work-box {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .work-box h2 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .work-box p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Discrete Footer + Hidden/Collapsible /english route */
+    footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .discrete-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .discrete-btn:hover { color: var(--text); }
+
+    .english-drawer {
+      display: none;
+      margin-top: 14px;
+      background: var(--chassis);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .english-drawer.open { display: block; }
+    .english-drawer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <!--
+    PROTÓTIPO — VITRINE PÚBLICA JERO LABS (separada do cockpit privado jero-hub)
+    Antes de subir no GitHub Pages:
+      1. Conferir/ajustar LINKEDIN_URL abaixo com sua URL personalizada limpa.
+      2. Conferir quais repos estão públicos em github.com/jeronimo-jrsilva (curadoria).
+  -->
+  <div class="shell">
+    <div class="topbar">
+      <div class="status-pill">
+        <span class="led"></span>
+        <span>JERO LABS · BUILD 2027</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Idioma">
+        <button class="lang-btn active" data-lang="pt" type="button">PT-BR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-head">
+        <div class="monogram" aria-hidden="true">JL<span class="dot"></span></div>
+        <div class="identity">
+          <h1>Jeronimo Silva</h1>
+          <div class="handle-line">@jerolabs <span>· Fortaleza, BR</span></div>
+        </div>
+      </div>
+
+      <p class="tagline" data-i18n="tagline">
+        Construo ferramentas práticas, automações e sistemas web com IA aplicada para resolver problemas reais — e ensino tecnologia de forma direta no SENAC. Sem papo de guru.
+      </p>
+
+      <div class="pillars">
+        <span class="pillar"><b>01</b><span data-i18n="p1">Automação</span></span>
+        <span class="pillar"><b>02</b><span data-i18n="p2">IA Prática</span></span>
+        <span class="pillar"><b>03</b><span data-i18n="p3">Sistemas Web</span></span>
+        <span class="pillar"><b>04</b><span data-i18n="p4">Educador Tech</span></span>
+      </div>
+
+      <div class="quick-links">
+        <a class="qbtn primary" href="https://www.linkedin.com/in/jeronimo-jrsilva/" target="_blank" rel="noopener">↗ LinkedIn</a>
+        <a class="qbtn" href="https://github.com/jeronimo-jrsilva" target="_blank" rel="noopener">↗ GitHub</a>
+        <a class="qbtn" href="https://instagram.com/jerolabs" target="_blank" rel="noopener">↗ @jerolabs</a>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <span class="sec-title" data-i18n="projTitle">Projetos em Destaque</span>
+      <span class="sec-meta" data-i18n="projMeta">Ferramentas reais rodando</span>
+    </div>
+
+    <div class="projects">
+      <a class="proj" href="https://jeronimo-jrsilva.github.io/ads-senac-recaps/" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">01</span> SIRA — Portal Acadêmico</div>
+          <span class="proj-tag">Django · Web</span>
+        </div>
+        <p class="proj-desc" data-i18n="d1">
+          Sistema web multi-semestre para organizar aulas de ADS, busca instantânea de conteúdo (Ctrl+K) e glossário técnico automático.
+        </p>
+        <div class="proj-foot">
+          <span>Python · Django · GitHub Pages</span>
+          <span class="proj-arrow" data-i18n="ctaLive">Abrir no ar ↗</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/jeronimo-jrsilva/televault-cockpit" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">02</span> TeleVault Cockpit</div>
+          <span class="proj-tag">Linux · Telegram · IA</span>
+        </div>
+        <p class="proj-desc" data-i18n="d2">
+          Cockpit remoto de voz e texto via Telegram para desktop Linux com Whisper local, captura atômica e ponte reativa zero-CPU com agentes de IA.
+        </p>
+        <div class="proj-foot">
+          <span>Python · Whisper · systemd · Linux</span>
+          <span class="proj-arrow" data-i18n="ctaRepo">Ver repo ↗</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/jeronimo-jrsilva/adb-wireless-manager" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">03</span> ADB Wireless Manager</div>
+          <span class="proj-tag">Linux · QR Code</span>
+        </div>
+        <p class="proj-desc" data-i18n="d3">
+          Interface web local para parear e conectar dispositivos Android no Linux via QR Code, radar mDNS e perfis scrcpy sem depender de cabo USB.
+        </p>
+        <div class="proj-foot">
+          <span>Python stdlib · Web UI · mDNS · scrcpy</span>
+          <span class="proj-arrow" data-i18n="ctaRepo">Ver repo ↗</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://github.com/jeronimo-jrsilva/gaming-companion" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">04</span> Gaming Companion · Voice Rack</div>
+          <span class="proj-tag">Voz · IA · Linux</span>
+        </div>
+        <p class="proj-desc" data-i18n="d4">
+          Assistente de voz e chat em tempo real para desktop Linux com interface estilo rack de áudio, sessões persistentes e integração Waybar.
+        </p>
+        <div class="proj-foot">
+          <span>Python · Audio Rack UI · Whisper · Gemini</span>
+          <span class="proj-arrow" data-i18n="ctaRepo">Ver repo ↗</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://licitacao-ai-7117.onrender.com" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">05</span> LicitAção AI</div>
+          <span class="proj-tag">IA Aplicada · Cloud</span>
+        </div>
+        <p class="proj-desc" data-i18n="d5">
+          Aplicação web em nuvem para radar de oportunidades e leitura/análise automatizada de editais públicos com IA aplicada.
+        </p>
+        <div class="proj-foot">
+          <span>Django · Gemini API · Render Cloud</span>
+          <span class="proj-arrow" data-i18n="ctaLive">Abrir no ar ↗</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://jeronimo-jrsilva.github.io/portal-ensino/" target="_blank" rel="noopener">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-idx">06</span> Portal de Ensino — SENAC</div>
+          <span class="proj-tag">Educação · Tech</span>
+        </div>
+        <p class="proj-desc" data-i18n="d6">
+          Central pública de cadernos práticos, exercícios reais e materiais de apoio criados para minhas turmas de tecnologia no SENAC.
+        </p>
+        <div class="proj-foot">
+          <span>Educação Tech · Material Prático · Web</span>
+          <span class="proj-arrow" data-i18n="ctaLive">Abrir no ar ↗</span>
+        </div>
+      </a>
+    </div>
+
+    <section class="work-box">
+      <div>
+        <h2 data-i18n="workTitle">Oportunidades &amp; Projetos Práticos</h2>
+        <p data-i18n="workDesc">
+          Aberto a vagas em Tecnologia/Dados/Automação e projetos pontuais onde software simples e IA resolvam dores concretas.
+        </p>
+      </div>
+      <a class="qbtn primary" href="https://www.linkedin.com/in/jeronimo-jrsilva/" target="_blank" rel="noopener" data-i18n="workCta">Chamar no LinkedIn ↗</a>
+    </section>
+
+    <footer>
+      <span>© 2027 Jero Labs · Craft Dark</span>
+      <button class="discrete-btn" id="enToggleBtn" type="button">/english</button>
+    </footer>
+
+    <div class="english-drawer" id="englishDrawer">
+      <strong>English for Tech &amp; Mentoria Pontual:</strong>
+      O foco principal em 2027 é construção de software, automação e docência em tecnologia. Caso precise de apoio pontual em inglês voltado para entrevistas ou contexto técnico (<em>English for Tech</em>), envie uma mensagem direta pelo LinkedIn para verificar disponibilidade.
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      pt: {
+        tagline: "Construo ferramentas práticas, automações e sistemas web com IA aplicada para resolver problemas reais — e ensino tecnologia de forma direta no SENAC. Sem papo de guru.",
+        p1: "Automação",
+        p2: "IA Prática",
+        p3: "Sistemas Web",
+        p4: "Educador Tech",
+        projTitle: "Projetos em Destaque",
+        projMeta: "Ferramentas reais rodando",
+        ctaLive: "Abrir no ar ↗",
+        ctaRepo: "Ver repo ↗",
+        d1: "Sistema web multi-semestre para organizar aulas de ADS, busca instantânea de conteúdo (Ctrl+K) e glossário técnico automático.",
+        d2: "Cockpit remoto de voz e texto via Telegram para desktop Linux com Whisper local, captura atômica e ponte reativa zero-CPU com agentes de IA.",
+        d3: "Interface web local para parear e conectar dispositivos Android no Linux via QR Code, radar mDNS e perfis scrcpy sem depender de cabo USB.",
+        d4: "Assistente de voz e chat em tempo real para desktop Linux com interface estilo rack de áudio, sessões persistentes e integração Waybar.",
+        d5: "Aplicação web em nuvem para radar de oportunidades e leitura/análise automatizada de editais públicos com IA aplicada.",
+        d6: "Central pública de cadernos práticos, exercícios reais e materiais de apoio criados para minhas turmas de tecnologia no SENAC.",
+        workTitle: "Oportunidades & Projetos Práticos",
+        workDesc: "Aberto a vagas em Tecnologia/Dados/Automação e projetos pontuais onde software simples e IA resolvam dores concretas.",
+        workCta: "Chamar no LinkedIn ↗"
+      },
+      en: {
+        tagline: "I build practical tools, automations, and web systems powered by applied AI to solve real problems — and teach technology clearly at SENAC. Zero hype.",
+        p1: "Automation",
+        p2: "Practical AI",
+        p3: "Web Systems",
+        p4: "Tech Educator",
+        projTitle: "Featured Projects",
+        projMeta: "Real tools in action",
+        ctaLive: "Open live ↗",
+        ctaRepo: "View repo ↗",
+        d1: "Multi-semester Django academic portal to organize CS/ADS classes, instant search (Ctrl+K), and an automated technical glossary.",
+        d2: "Remote Telegram voice & text cockpit for Linux desktops with local Whisper, atomic capture, and a zero-CPU reactive bridge for AI agents.",
+        d3: "Local web UI to pair and connect Android devices on Linux via QR Code, mDNS radar, and scrcpy profiles without a USB cable.",
+        d4: "Real-time voice & chat companion for Linux desktops with an audio-rack UI, persistent sessions, and Waybar integration.",
+        d5: "Cloud-deployed web app for public procurement radar and automated PDF tender analysis powered by applied AI.",
+        d6: "Public hub of hands-on guides, exercises, and study materials built for my technology cohorts at SENAC.",
+        workTitle: "Opportunities & Practical Builds",
+        workDesc: "Open to Tech, Automation, and Data roles as well as focused freelance builds where pragmatic software solves real pain points.",
+        workCta: "Message on LinkedIn ↗"
+      }
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.dataset.i18n;
+          if (COPY[lang][key]) el.textContent = COPY[lang][key];
+        });
+      });
+    });
+
+    const drawer = document.getElementById("englishDrawer");
+    document.getElementById("enToggleBtn").addEventListener("click", () => {
+      drawer.classList.toggle("open");
+    });
+    if (window.location.hash === "#english") drawer.classList.add("open");
+  </script>
+</body>
+</html>
