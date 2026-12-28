@@ -20,12 +20,11 @@
 
 ## 🎯 Projetos em Destaque na Vitrine
 
-1. **[SIRA — Portal Acadêmico](https://jeronimo-jrsilva.github.io/ads-senac-recaps/)** — Portal multi-semestre de Engenharia/ADS com busca `Ctrl+K` e glossário automático.
-2. **[TeleVault Cockpit](https://github.com/jeronimo-jrsilva/televault-cockpit)** — Cockpit remoto de voz e texto via Telegram no Linux com Whisper local e ponte zero-CPU para agentes de IA.
-3. **[ADB Wireless Manager](https://github.com/jeronimo-jrsilva/adb-wireless-manager)** — Interface web local para parear Android no Linux via QR Code, mDNS e `scrcpy`.
-4. **[Gaming Companion · Voice Rack](https://github.com/jeronimo-jrsilva/gaming-companion)** — Assistente multimodal de voz e chat para desktop Linux com interface VC-02 Voice Rack.
-5. **[LicitAção AI](https://licitacao-ai-7117.onrender.com)** — Aplicação web em nuvem para radar e análise automatizada de editais públicos com IA aplicada.
-6. **[Portal de Ensino — SENAC](https://jeronimo-jrsilva.github.io/portal-ensino/)** — Central pública de cadernos práticos e materiais didáticos para turmas de tecnologia.
+1. **[TeleVault Cockpit](https://github.com/jeronimo-jrsilva/televault-cockpit)** — Cockpit remoto de voz e texto via Telegram no Linux com Whisper local e ponte zero-CPU para agentes de IA.
+2. **[ADB Wireless Manager](https://github.com/jeronimo-jrsilva/adb-wireless-manager)** — Interface web local para parear Android no Linux via QR Code, mDNS e `scrcpy`.
+3. **[Gaming Companion · Voice Rack](https://github.com/jeronimo-jrsilva/gaming-companion)** — Assistente multimodal de voz e chat para desktop Linux com interface VC-02 Voice Rack e PipeWire ducking.
+4. **[Portal de Ensino — SENAC](https://jeronimo-jrsilva.github.io/portal-ensino/)** — Central pública de cadernos práticos e materiais didáticos para turmas de tecnologia.
+5. **[SIRA — Portal Acadêmico](https://jeronimo-jrsilva.github.io/ads-senac-recaps/)** — Portal multi-semestre de Engenharia/ADS com busca `Ctrl+K` e glossário automático.
 
 ---
 
