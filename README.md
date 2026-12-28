@@ -1,4 +1,4 @@
-# 🛠️ Jero Labs — Vitrine Pública (`@jerolabs`)
+# 🛠️ Jero Labs — Vitrine Pública (`@jero.labs`)
 
 **Página oficial de links e projetos públicos de Jeronimo Silva — Automação, IA Prática, Sistemas Web e Educador de Tecnologia (SENAC).**
 
@@ -31,5 +31,5 @@
 ## 👤 Autor
 
 - 💼 **LinkedIn:** [linkedin.com/in/jeronimo-jrsilva](https://www.linkedin.com/in/jeronimo-jrsilva/)
-- 📸 **Instagram:** [@jerolabs](https://instagram.com/jerolabs)
+- 📸 **Instagram:** [@jero.labs](https://instagram.com/jero.labs)
 - 💻 **GitHub:** [github.com/jeronimo-jrsilva](https://github.com/jeronimo-jrsilva)
